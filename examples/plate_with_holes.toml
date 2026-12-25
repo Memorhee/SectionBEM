@@ -1,0 +1,39 @@
+# 입력 형식 설명을 겸한 예제: 구멍 두 개가 있는 판. 파일 하나에 단면 하나를 적는다.
+# Example that also explains the input format: a plate with two holes. One section per file.
+
+[meta]
+# 필수: mm | cm | m | in | ft (표시용, 환산하지 않음)
+# required: mm | cm | m | in | ft (a label only, nothing is converted)
+units = "mm"
+# 선택, 기본값은 파일 이름 / optional, default: file name
+name  = "plate-with-holes"
+
+# 전부 선택 / all optional
+[analysis]
+# 경계 요소 수, 100~20000 (기본 4000). 얇은 단면일수록 크게
+# number of boundary elements, 100 to 20000 (default 4000); use more for thin sections
+n_elements = 2000
+# 세 가지 메시의 결과로 J를 외삽 (기본 true)
+# extrapolate J from three meshes (default true)
+extrapolate = true
+# 필렛과 원을 나누는 각도, 30 이하 (기본 2.0)
+# angle step for fillets and circles, at most 30 (default 2.0)
+arc_deg = 2.0
+# 오목한 모서리의 메시를 촘촘하게 (기본 true)
+# finer mesh at re-entrant corners (default true)
+refine_corners = true
+
+# 외곽: [x, y] 또는 [x, y, 필렛 반경]. 방향과 시작점은 자유, 첫 점은 반복하지 않는다.
+# 원형 외곽은 한 변이 D인 정사각형의 네 꼭짓점에 반경 D/2를 준다.
+# Outline: [x, y] or [x, y, fillet radius]. Any direction and start point; do not repeat the first point.
+# For a round outline, use a square of side D with radius D/2 at all four corners.
+[outer]
+points = [[0,0], [300,0,10], [300,200], [0,200]]
+
+# 구멍: 개수 제한 없음. 다각형은 points, 원은 circle로 적는다.
+# Holes: any number. Use points for a polygon and circle for a circle.
+[[hole]]
+points = [[50,50], [150,50,5], [150,150], [50,150]]
+
+[[hole]]
+circle = { center = [230, 100], d = 40 }

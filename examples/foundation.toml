@@ -1,0 +1,17 @@
+# 2실 중공 단면 20 x 9 m. 외벽 1.6 m, 가운데 벽 2.2 m, 바깥 모서리 R2, 안쪽 모서리 R0.9
+# Two-cell hollow section 20 x 9 m: outer walls 1.6 m, middle wall 2.2 m, outer corners R2, inner corners R0.9
+[meta]
+units = "m"
+name  = "foundation"
+
+[analysis]
+arc_deg = 1.0
+
+[outer]
+points = [[10,-4.5,2], [10,4.5,2], [-10,4.5,2], [-10,-4.5,2]]
+
+[[hole]]
+points = [[-1.1,-2.9], [-8.4,-2.9,0.9], [-8.4,2.9,0.9], [-1.1,2.9]]
+
+[[hole]]
+points = [[1.1,-2.9], [1.1,2.9], [8.4,2.9,0.9], [8.4,-2.9,0.9]]
